@@ -3,7 +3,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function signed() { return request.auth != null && request.auth.token.email_verified == true; }
     function mail() { return request.auth.token.email.lower(); }
-    function boss() { return signed() && mail() == 'rudraahmed039@gmail.com'; }
+    function boss() { return signed() && mail() == 'APNAR-GMAIL@gmail.com'; }
     function staff() { return boss() || (signed() && exists(/databases/$(database)/documents/admins/$(mail()))); }
     match /admins/{id} {
       allow get: if boss() || (signed() && mail() == id);
