@@ -57,3 +57,5 @@ $('#dl').onclick=()=>el('a','',{href:$('#c').toDataURL(),download:'photocard.png
 $('#copy').onclick=()=>navigator.clipboard.writeText($('#link').value).then(()=>$('#copy').textContent='কপি হয়েছে');
 $('#out').onclick=()=>A.signOut(auth);
 mine();
+f.img.onchange=()=>{const p=$('#pre'),x=f.img.files[0];p.hidden=!x;if(x)p.src=URL.createObjectURL(x)};
+f.onreset=()=>$('#pre').hidden=true;

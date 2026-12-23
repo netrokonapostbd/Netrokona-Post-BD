@@ -7,7 +7,7 @@ export {cfg};
 const app=initializeApp(cfg);
 export const auth=A.getAuth(app), db=F.getFirestore(app);
 export const $=s=>document.querySelector(s);
-export const CATS=['নেত্রকোণা','পূর্বধলা','বাংলাদেশ','খেলা','শিক্ষা','বিনোদন'];
+export const CATS=['নেত্রকোণা','পূর্বধলা','বাংলাদেশ','রাজনীতি','আন্তর্জাতিক','খেলা','শিক্ষা','বিনোদন'];
 export const day=t=>(t?t.toDate():new Date()).toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'});
 export const el=(tag,text='',props={})=>Object.assign(document.createElement(tag),{textContent:text},props);
 export const latest=async()=>(await F.getDocs(F.query(F.collection(db,'news'),F.orderBy('at','desc'),F.limit(50)))).docs.map(d=>({id:d.id,...d.data()}));
@@ -20,3 +20,4 @@ export const guard=()=>new Promise(ok=>A.onAuthStateChanged(auth,async u=>{
   if(!r) return location.href='login.html';
   ok({uid:u.uid,role:r});
 }));
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

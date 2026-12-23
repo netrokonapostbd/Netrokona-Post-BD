@@ -1,4 +1,4 @@
-import {$,el,F,db,day,auth} from './common.js';
+import {$,el,F,db,day,auth,latest} from './common.js';
 const id=new URLSearchParams(location.search).get('id');
 const s=id&&await F.getDoc(F.doc(db,'news',id));
 if(!s?.exists()) $('#news').textContent='খবরটি পাওয়া যায়নি।';
@@ -33,4 +33,6 @@ else{
   }});
   const box=el('section'); box.append(like,el('h2','মন্তব্য'),...(u?[input]:[]),send,list);
   $('#news').after(box); count(); load();
+  const rel=(await latest()).filter(x=>x.id!==id&&x.cat===n.cat).slice(0,4);
+  if(rel.length){const r=el('section');r.append(el('h2','সম্পর্কিত খবর'),...rel.map(x=>el('a',x.title,{href:'news.html?id='+x.id,className:'row'})));box.after(r)}
 }

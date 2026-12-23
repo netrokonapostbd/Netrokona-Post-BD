@@ -1,4 +1,7 @@
 import {$,A,auth,role} from './common.js';
+await auth.authStateReady();
+const r0=auth.currentUser&&await role(auth.currentUser);
+if(r0) location.replace(r0==='super'?'super.html':'admin.html');
 $('#g').onclick=async()=>{
   $('#msg').textContent='যাচাই হচ্ছে…';
   try{
