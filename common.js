@@ -1,0 +1,18 @@
+import cfg from './config.js';
+const V='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+export const {initializeApp}=await import(V+'app.js');
+export const A=await import(V+'auth.js');
+export const F=await import(V+'firestore.js');
+export {cfg};
+const app=initializeApp(cfg);
+export const auth=A.getAuth(app), db=F.getFirestore(app);
+export const $=s=>document.querySelector(s);
+export const CATS=['নেত্রকোণা','পূর্বধলা','বাংলাদেশ','খেলা','শিক্ষা','বিনোদন'];
+export const day=t=>(t?t.toDate():new Date()).toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'});
+export const el=(tag,text='',props={})=>Object.assign(document.createElement(tag),{textContent:text},props);
+export const latest=async()=>(await F.getDocs(F.query(F.collection(db,'news'),F.orderBy('at','desc'),F.limit(50)))).docs.map(d=>({id:d.id,...d.data()}));
+export const guard=()=>new Promise(ok=>A.onAuthStateChanged(auth,async u=>{
+  const s=u&&await F.getDoc(F.doc(db,'users',u.uid));
+  if(!s?.exists()) return location.href='login.html';
+  ok({uid:u.uid,...s.data()});
+}));

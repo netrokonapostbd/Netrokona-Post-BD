@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function staff() { return signed() && exists(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    function boss() { return staff() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'super'; }
+    match /users/{id} {
+      allow get: if signed() && (request.auth.uid == id || boss());
+      allow list, write: if boss();
+    }
+    match /news/{id} {
+      allow read: if true;
+      allow create: if staff() && request.resource.data.by == request.auth.uid;
+      allow update: if boss() || (staff() && resource.data.by == request.auth.uid && request.resource.data.by == resource.data.by);
+      allow delete: if boss() || (staff() && resource.data.by == request.auth.uid);
+    }
+  }
+}
