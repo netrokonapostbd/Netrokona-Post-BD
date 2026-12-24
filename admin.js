@@ -10,17 +10,17 @@ async function shrink(file){
   return c.toDataURL('image/jpeg',.7);
 }
 async function card(n){
-  await document.fonts.load("700 60px 'Hind Siliguri'",'বাংলা');
+  await document.fonts.load("700 60px 'Noto Serif Bengali'",'বাংলা');
   const x=$('#c').getContext('2d'), logo=await load('logo.png');
   x.fillStyle='#0a0a0a'; x.fillRect(0,0,1080,1080);
   if(n.img){const i=await load(n.img),s=Math.max(1080/i.width,680/i.height),w=1080/s,h=680/s;
     x.drawImage(i,(i.width-w)/2,(i.height-h)/2,w,h,0,0,1080,680);}
   x.drawImage(logo,20,20,150,150);
   x.fillStyle='#006a4e'; x.fillRect(0,680,1080,80);
-  const text=(t,a,b,size)=>{x.font=`700 ${size}px 'Hind Siliguri'`;x.fillStyle='#fff';x.fillText(t,a,b,1000)};
+  const text=(t,a,b,size)=>{x.font=`700 ${size}px 'Noto Serif Bengali'`;x.fillStyle='#fff';x.fillText(t,a,b,1000)};
   text('Netrokona Post BD',40,735,42); text(day(n.at),760,735,34);
   let size=64,lines;
-  do{x.font=`700 ${size}px 'Hind Siliguri'`;lines=[''];
+  do{x.font=`700 ${size}px 'Noto Serif Bengali'`;lines=[''];
     for(const w of n.title.split(/\s+/)){const t=(lines.at(-1)+' '+w).trim();
       if(x.measureText(t).width>1000&&lines.at(-1))lines.push(w);else lines[lines.length-1]=t}
     size-=4}while(lines.length>3&&size>28);
