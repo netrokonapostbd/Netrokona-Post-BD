@@ -21,3 +21,16 @@ function show(){
 $('#cats').append(...['',...CATS].map(c=>el('button',c||'প্রচ্ছদ',{className:c?'':'on',onclick:e=>{
   cat=c;document.querySelectorAll('#cats button').forEach(b=>b.classList.toggle('on',b===e.target));show()}})));
 $('#q').oninput=show; show();
+
+const sheet=el('div','',{id:'sheet',hidden:true});
+sheet.append(...['',...CATS].map((c,i)=>el('button',c||'প্রচ্ছদ',{onclick:()=>{$('#cats').children[i].click();sheet.hidden=true;scrollTo(0,0)}})));
+const bar=el('div','',{id:'bar'}), root=document.documentElement;
+const btn=(t,fn)=>el('button',t,{onclick:fn});
+bar.append(
+  btn('🏠 হোম',()=>{sheet.hidden=true;$('#q').value='';$('#cats').children[0].click();scrollTo(0,0)}),
+  btn('☰ বিভাগ',()=>sheet.hidden=!sheet.hidden),
+  btn('🔍 খোঁজ',()=>{sheet.hidden=true;scrollTo(0,0);$('#q').focus()}),
+  btn('🌓 রং',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+    root.dataset.theme=localStorage.theme=dark?'light':'dark'}),
+  btn('↗ শেয়ার',()=>navigator.share?navigator.share({title:'Netrokona Post BD',url:location.href}).catch(()=>{}):navigator.clipboard.writeText(location.href).then(()=>alert('লিংক কপি হয়েছে'))));
+document.body.append(sheet,bar);
