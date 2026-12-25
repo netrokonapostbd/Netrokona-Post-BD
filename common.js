@@ -22,4 +22,3 @@ export const guard=()=>new Promise(ok=>A.onAuthStateChanged(auth,async u=>{
 }));
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 document.querySelector('footer')?.append(Object.assign(document.createElement('a'),{href:'about.html',textContent:'আমাদের কথা ও গোপনীয়তা'}));
-if(localStorage.theme) document.documentElement.dataset.theme=localStorage.theme;

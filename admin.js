@@ -79,7 +79,4 @@ f.querySelector('button').before(el('button','👁 প্রকাশের আ�
 $('#copy').after(
   el('button','💬 কমেন্টের লেখা কপি করুন',{onclick:e=>{const url=$('#link').value;
     if(!url) return alert('আগে খবর প্রকাশ করুন');
-    navigator.clipboard.writeText('বিস্তারিত পড়ুন 👇\n'+url).then(()=>e.target.textContent='✔ কপি হয়েছে')}}),
-  el('button','📘 ফেসবুক পেজ খুলুন',{onclick:()=>open('https://www.facebook.com/profile.php?id=61597591426173')}));
-$('#mine').before(el('input','',{type:'search',placeholder:'নিজের খবর খুঁজুন',oninput:e=>{
-  for(const r of $('#mine').children) r.hidden=!r.firstChild.textContent.includes(e.target.value.trim())}}));
+    navigator.clipboard.writeText('বিস্তারিত পড়ুন 👇\n'+url).then(()=>e.target.textContent='✔ কপি হয়েছে')}}));

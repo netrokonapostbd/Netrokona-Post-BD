@@ -12,12 +12,9 @@ else{
     el('button','লিংক কপি',{onclick:e=>navigator.clipboard.writeText(url).then(()=>e.target.textContent='কপি হয়েছে')}));
   $('#news').append(share,el('a','আরও খবর পড়ুন',{href:'index.html'}));
   await auth.authStateReady();
-  const u=auth.currentUser, likes=F.collection(db,'news',id,'likes'), com=F.collection(db,'news',id,'comments');
+  const u=auth.currentUser, com=F.collection(db,'news',id,'comments');
   const need=()=>location.href='login.html?next='+encodeURIComponent('news.html?id='+id);
-  const like=el('button','',{onclick:async()=>{if(!u)return need();const d=F.doc(likes,u.uid);
-    (await F.getDoc(d)).exists()?await F.deleteDoc(d):await F.setDoc(d,{on:true});count()}});
-  const count=async()=>like.textContent='❤ পছন্দ '+(await F.getDocs(likes)).size.toLocaleString('bn-BD');
-  const list=el('div'), input=el('textarea','',{placeholder:'আপনার মন্তব্য লিখুন',maxLength:500,rows:3});
+    const list=el('div'), input=el('textarea','',{placeholder:'আপনার মন্তব্য লিখুন',maxLength:500,rows:3});
   const load=async()=>list.replaceChildren(...(await F.getDocs(F.query(com,F.orderBy('at','desc'),F.limit(50)))).docs.map(d=>{
     const c=d.data(), r=el('div','',{className:'row'});
     r.append(el('span',c.name+': '+c.text));
@@ -31,8 +28,8 @@ else{
     catch(e){alert('মন্তব্য যায়নি: '+e.code)}
     send.disabled=false;
   }});
-  const box=el('section'); box.append(like,el('h2','মন্তব্য'),...(u?[input]:[]),send,list);
-  $('#news').after(box); count(); load();
+  const box=el('section'); box.append(el('h2','মন্তব্য'),...(u?[input]:[]),send,list);
+  $('#news').after(box); load();
   const rel=(await latest()).filter(x=>x.id!==id&&x.cat===n.cat).slice(0,4);
   if(rel.length){const r=el('section');r.append(el('h2','সম্পর্কিত খবর'),...rel.map(x=>el('a',x.title,{href:'news.html?id='+x.id,className:'row'})));box.after(r)}
 }
